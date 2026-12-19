@@ -12,10 +12,10 @@ jobs:
           distribution: temurin
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 9.8.0
-      - run: gradle build
+      - name: Build with Gradle
+        working-directory: clockwork-nightmare
+        run: ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
           name: clockwork-nightmare-jar
-          path: build/libs/*.jar
+          path: clockwork-nightmare/build/libs/*.jar
